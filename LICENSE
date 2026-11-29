@@ -1,21 +1,130 @@
-MIT License
+SimBizz Restricted Use License (SRUL) 1.0
+Copyright (c) 2026 SimBizz. All rights reserved.
 
-Copyright (c) 2026 NoteNest contributors
+IMPORTANT: READ THIS LICENSE BEFORE USING, COPYING, OR DISTRIBUTING THIS
+SOFTWARE. BY USING THE SOFTWARE, YOU AGREE TO THESE TERMS.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. DEFINITIONS
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+"Owner" means SimBizz, including the SimBizz-Services organization through
+which this Work is published.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+"Work" means the SimBizz NoteNest software made available in this repository,
+including its source code, object code, documentation, graphics, design,
+product name, logos, and other accompanying materials, unless a file
+expressly states that it is governed by different terms.
+
+"Unmodified Copy" means a complete copy of the Work that has not been
+changed, adapted, translated, patched, abridged, or otherwise altered.
+Changes to notes, pages, workspace content, preferences, browser settings,
+and locally stored data made while using the application are ordinary use
+of the application and are not modifications of the Work.
+
+2. OWNERSHIP
+
+The Work is and remains the exclusive property of the Owner. All copyrights,
+trademarks, design rights, and other intellectual property rights in the
+Work are reserved to the Owner, except for the limited permission expressly
+granted by this License.
+
+This License does not sell, assign, transfer, or otherwise convey ownership
+of the Work to any user or recipient. No user may claim or represent that
+they own the Work or that the Work was created or is maintained by them.
+
+3. PERMISSION TO USE
+
+Subject to this License, the Owner grants every person and organization a
+worldwide, non-exclusive, royalty-free, non-transferable permission to:
+
+(a) download, install, run, display, and use the Work in its unmodified form
+    for personal, educational, non-profit, and commercial purposes;
+
+(b) make and keep the unmodified copies reasonably necessary to install,
+    run, host, and back up the Work; and
+
+(c) share or redistribute complete Unmodified Copies, provided that each
+    copy includes this License and all copyright, ownership, and attribution
+    notices supplied with the Work.
+
+This permission is granted directly by the Owner to each user. It does not
+grant any right to sublicense the Work or to grant rights on the Owner's
+behalf.
+
+4. NO MODIFICATION OR DERIVATIVE WORKS
+
+You must not, without the Owner's prior written permission:
+
+(a) modify, edit, adapt, translate, customize, patch, or alter the Work or
+    any part of it;
+
+(b) create, publish, distribute, or make available modified versions or
+    derivative works based on the Work;
+
+(c) remove, obscure, replace, or alter any copyright, ownership, license,
+    SimBizz name, logo, attribution, or other proprietary notice included
+    with the Work; or
+
+(d) present the Work, or any copy of it, as your own product or as a product
+    owned, authored, or maintained by anyone other than SimBizz.
+
+5. REDISTRIBUTION AND COMMERCIAL RESTRICTIONS
+
+You may share complete Unmodified Copies as permitted in Section 3. You must
+not sell, rent, lease, sublicense, or commercially repackage the Work as a
+standalone product, or charge a fee for a copy of the Work itself, without
+the Owner's prior written permission. This restriction does not prohibit
+using the unmodified Work as part of your own personal, educational,
+organizational, or commercial activities.
+
+Any redistribution must preserve this License and all notices identifying
+SimBizz as the Owner. You must not impose additional terms that conflict
+with this License or suggest that ownership has changed.
+
+6. TRADEMARKS
+
+This License does not grant permission to use the SimBizz name, logo, or
+other trademarks as a brand for another product or service. You may make
+truthful factual statements identifying SimBizz as the source or Owner of
+the Work, provided that you do not imply endorsement or affiliation beyond
+what is accurate.
+
+7. TERMINATION
+
+The permissions in this License terminate automatically if you fail to
+comply with its terms. Upon termination, you must stop using and
+redistributing the Work and delete copies in your possession or control.
+The Owner may reinstate permission only by written notice.
+
+Sections concerning ownership, restrictions, disclaimer, limitation of
+liability, and any provisions which by their nature should survive will
+continue to apply after termination.
+
+8. DISCLAIMER OF WARRANTY
+
+THE WORK IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND
+NON-INFRINGEMENT. THE OWNER DOES NOT WARRANT THAT THE WORK WILL BE
+UNINTERRUPTED, ERROR-FREE, OR SUITABLE FOR ANY PARTICULAR PURPOSE.
+
+9. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE OWNER SHALL NOT BE
+LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY,
+OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF DATA, PROFITS, REVENUE, OR
+BUSINESS, ARISING OUT OF OR RELATING TO THE WORK OR THIS LICENSE, EVEN IF
+THE OWNER HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. NOTHING IN
+THIS LICENSE EXCLUDES LIABILITY THAT CANNOT LAWFULLY BE EXCLUDED.
+
+10. GENERAL
+
+If any provision of this License is held unenforceable, the remaining
+provisions will remain in effect. A failure by the Owner to enforce a
+provision is not a waiver of that provision. Any exception or additional
+permission must be granted in writing by the Owner.
+
+This License is a custom, source-available license. It is not an
+OSI-approved open-source license. Public access to the repository does
+not remove the restrictions on modification or ownership stated above.
+
+END OF LICENSE
