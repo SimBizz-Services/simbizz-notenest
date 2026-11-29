@@ -90,7 +90,7 @@ The application lists member IDs and roles. It does not expose other users' emai
 ## 8. Data ownership and limitations
 
 - Your Supabase project is the cloud data store. GitHub Pages only hosts the public HTML, CSS and JavaScript application.
-- SimBizz NoteNest sends no page content to InfiOffice or GitHub. Data is sent to the Supabase project URL you configure.
+- SimBizz NoteNest does not send page content to SimBizz or GitHub. Data is sent to the Supabase project URL you configure.
 - Supabase's publishable/anon key is public by design. RLS and Storage policies protect rows and files. Never share the database password or a service-role/secret key.
 - Local browser data remains available as a fallback. It does not automatically sync while signed out or offline.
 - Realtime updates provide shared workspace refreshes, not Google-Docs-style simultaneous character-level editing or cursors. If two people edit the same page at the same time, the last saved page version can replace the other person's changes. Coordinate edits to the same page until conflict-aware merging is added.
