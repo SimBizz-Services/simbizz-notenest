@@ -4,7 +4,7 @@
 
 SimBizz NoteNest brings writing, planning and information management into one calm workspace. Create nested pages, work with structured content blocks, organise records in multiple database views, and keep your information portable. Work locally in your browser or connect your own Supabase project for cloud sync and collaboration.
 
-**Live app:** https://simbizz-services.github.io/simbizz-notenest/  
+**GitHub Pages URL (after publishing is enabled):** https://simbizz-services.github.io/simbizz-notenest/  
 **Repository:** https://github.com/SimBizz-Services/simbizz-notenest  
 **Cloud setup:** [docs/CLOUD_SETUP.md](docs/CLOUD_SETUP.md)  
 **Owner:** [SimBizz](https://github.com/SimBizz-Services)
@@ -43,7 +43,7 @@ SimBizz NoteNest brings writing, planning and information management into one ca
 
 ## Get started
 
-Open the [SimBizz NoteNest web app](https://simbizz-services.github.io/simbizz-notenest/) and start with a blank page or a template. Without a cloud connection, your workspace is stored in the current browser profile on this device.
+After GitHub Pages is enabled for this repository, open the [SimBizz NoteNest web app](https://simbizz-services.github.io/simbizz-notenest/) and start with a blank page or a template. Without a cloud connection, your workspace is stored in the current browser profile on this device.
 
 To run it locally, serve the repository over HTTP:
 
