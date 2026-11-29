@@ -1,11 +1,11 @@
 {
-  "name": "NoteNest Workspace",
+  "name": "SimBizz NoteNest",
   "short_name": "NoteNest",
-  "description": "A local-first workspace for notes, docs, tasks and ideas.",
+  "description": "A local-first workspace for notes, documents, projects and ideas.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f8fc",
-  "theme_color": "#6558d3",
+  "background_color": "#f3f6fc",
+  "theme_color": "#2563eb",
   "orientation": "any"
 }
