@@ -1,4 +1,4 @@
-// Public Supabase project configuration for NoteNest.
+// Public Supabase project configuration for SimBizz NoteNest.
 // This uses a publishable key, which is intended for browser clients.
 // Row Level Security and Storage policies enforce user-level access.
 window.NOTENEST_SUPABASE_CONFIG = {
