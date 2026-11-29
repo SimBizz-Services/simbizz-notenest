@@ -1,17 +1,17 @@
-# NoteNest Cloud setup (Supabase)
+# SimBizz NoteNest Cloud setup (Supabase)
 
-This guide connects the public NoteNest web app to a Supabase project. The web interface remains hosted on GitHub Pages; Supabase supplies the database, authentication, real-time events and private file storage.
+This guide connects the SimBizz NoteNest web app to a Supabase project. The web interface is hosted on GitHub Pages; Supabase supplies the database, authentication, real-time events and private file storage. SimBizz owns the application; your Supabase project remains the configured cloud data store for your workspace.
 
 ## 1. Create a Supabase project
 
 1. Open https://supabase.com/dashboard and create a free project.
-2. Choose a project name and a strong database password. Save the database password somewhere safe; NoteNest does not need it.
+2. Choose a project name and a strong database password. Save the database password somewhere safe; SimBizz NoteNest does not need it.
 3. Choose the region closest to the people who will use the workspace.
 4. Wait until the project is ready.
 
 Supabase free-plan quotas and limits can change. Check the current Supabase pricing page before relying on a particular amount of storage or monthly usage.
 
-## 2. Install the NoteNest database schema
+## 2. Install the SimBizz NoteNest database schema
 
 1. Open the Supabase project.
 2. Choose **SQL Editor → New query**.
@@ -20,7 +20,7 @@ Supabase free-plan quotas and limits can change. Check the current Supabase pric
 5. In a third query, run `supabase/migrations/202611220003_notenest_relationship_integrity.sql`.
 6. Confirm that all three queries complete without errors. The later migrations tighten function settings, add supporting indexes and enforce same-workspace references for pages, versions, relations, database entries and attachments.
 
-The migration creates the NoteNest tables, workspace roles, invitation functions, page-version trigger, a private Storage bucket and Row Level Security (RLS) policies. Do not remove or disable RLS.
+The migration creates the SimBizz NoteNest tables, workspace roles, invitation functions, page-version trigger, a private Storage bucket and Row Level Security (RLS) policies. Do not remove or disable RLS.
 
 ## 3. Configure authentication URLs
 
@@ -29,13 +29,13 @@ In Supabase, open **Authentication → URL Configuration**. This setting must be
 Set the Site URL to:
 
 ```
-https://razorjetinz.github.io/notenest/
+https://simbizz-services.github.io/simbizz-notenest/
 ```
 
 Add these Redirect URLs:
 
 ```
-https://razorjetinz.github.io/notenest/
+https://simbizz-services.github.io/simbizz-notenest/
 http://localhost:8080/
 ```
 
@@ -53,17 +53,17 @@ Copy:
 
 Do not use a secret key or the `service_role` key. The browser must never receive a privileged key. The database policies are designed to enforce access for the public key.
 
-## 5. Connect NoteNest
+## 5. Connect SimBizz NoteNest
 
-1. Open https://razorjetinz.github.io/notenest/.
+1. Open https://simbizz-services.github.io/simbizz-notenest/.
 2. Open **Settings & backup** in the left navigation.
 3. In **Cloud workspace**, paste the Project URL and publishable/anon key.
 4. Select **Save connection**.
 5. Enter your email and password and choose **Create account**.
 6. Confirm the email if Supabase asks you to.
-7. Return to NoteNest and select **Sign in**.
+7. Return to SimBizz NoteNest and select **Sign in**.
 
-The first signed-in user automatically receives a new workspace as its owner. When that workspace has no pages, NoteNest uploads the pages currently stored in that browser. When the cloud workspace already contains pages, its data is loaded into the browser. Export a JSON backup before connecting a browser that contains important local work.
+The first signed-in user automatically receives a new workspace as its owner. When that workspace has no pages, SimBizz NoteNest uploads the pages currently stored in that browser. When the cloud workspace already contains pages, its data is loaded into the browser. Export a JSON backup before connecting a browser that contains important local work.
 
 ## 6. Invite collaborators
 
@@ -71,7 +71,7 @@ The first signed-in user automatically receives a new workspace as its owner. Wh
 2. Under **Invite collaborators**, choose Editor or Viewer.
 3. Select **Create invite link** and copy the link.
 4. Send the link to the person you want to invite.
-5. They open the link, create a NoteNest account or sign in, and accept the invitation.
+5. They open the link, create a SimBizz NoteNest account or sign in, and accept the invitation.
 
 Invitations expire after seven days and allow up to five uses. Owners and admins can create invitations. Editors can update content. Viewers can read content but cannot modify it. Database RLS policies enforce these permissions; hiding a button in the interface is not the security boundary.
 
@@ -82,7 +82,7 @@ The application lists member IDs and roles. It does not expose other users' emai
 - Pages are stored in Postgres and sync automatically while connected.
 - Realtime database events notify open clients when pages, database records or databases change.
 - Databases support Table, Board, Calendar and Gallery views. The initial database schema includes a title, status, due date, description and optional cover image URL.
-- Attachments use a private Storage bucket. Files up to 25 MB are accepted by the NoteNest client and bucket configuration. Signed file links are short-lived.
+- Attachments use a private Storage bucket. Files up to 25 MB are accepted by the SimBizz NoteNest client and bucket configuration. Signed file links are short-lived.
 - Page relations create linked pages and backlinks.
 - The database trigger saves earlier page content snapshots. Use **History** on a page to restore a previous snapshot.
 - JSON backup and Markdown export remain available.
@@ -90,7 +90,7 @@ The application lists member IDs and roles. It does not expose other users' emai
 ## 8. Data ownership and limitations
 
 - Your Supabase project is the cloud data store. GitHub Pages only hosts the public HTML, CSS and JavaScript application.
-- NoteNest sends no page content to InfiOffice or GitHub. Data is sent to the Supabase project URL you configure.
+- SimBizz NoteNest sends no page content to InfiOffice or GitHub. Data is sent to the Supabase project URL you configure.
 - Supabase's publishable/anon key is public by design. RLS and Storage policies protect rows and files. Never share the database password or a service-role/secret key.
 - Local browser data remains available as a fallback. It does not automatically sync while signed out or offline.
 - Realtime updates provide shared workspace refreshes, not Google-Docs-style simultaneous character-level editing or cursors. If two people edit the same page at the same time, the last saved page version can replace the other person's changes. Coordinate edits to the same page until conflict-aware merging is added.
@@ -101,11 +101,11 @@ The application lists member IDs and roles. It does not expose other users' emai
 
 ## Troubleshooting
 
-**"relation does not exist" or "Could not find the table":** rerun the complete SQL migration in the correct Supabase project, then reload NoteNest.
+**"relation does not exist" or "Could not find the table":** rerun the complete SQL migration in the correct Supabase project, then reload SimBizz NoteNest.
 
 **"Invalid API key":** check that the Project URL and publishable/anon key belong to the same project. Do not paste the service-role key.
 
-**Email confirmation link returns an error:** add the exact NoteNest URL under Authentication → URL Configuration → Redirect URLs.
+**Email confirmation link returns an error:** add the exact SimBizz NoteNest URL under Authentication → URL Configuration → Redirect URLs.
 
 **Cloud sync is denied:** check that the signed-in account is a member of the selected workspace and that the migration's RLS policies remain enabled. Viewers cannot edit.
 
