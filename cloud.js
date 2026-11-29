@@ -69,7 +69,7 @@
 
     if (!cfg) {
       host.innerHTML = configMarkup +
-        '<div class="settings-card"><h3>How to get connected</h3><p>Create a free Supabase project, run the SQL migration from the repository, then paste the project URL and publishable key above. The setup guide is in the repository under docs/CLOUD_SETUP.md.</p><div class="settings-actions"><a class="secondary-button" href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Open Supabase ↗</a><a class="secondary-button" href="https://github.com/razorjetinz/notenest/blob/main/docs/CLOUD_SETUP.md" target="_blank" rel="noopener noreferrer">Setup guide ↗</a></div></div>';
+        '<div class="settings-card"><h3>How to get connected</h3><p>Create a free Supabase project, run the SQL migration from the repository, then paste the project URL and publishable key above. The setup guide is in the repository under docs/CLOUD_SETUP.md.</p><div class="settings-actions"><a class="secondary-button" href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Open Supabase ↗</a><a class="secondary-button" href="https://github.com/SimBizz-Services/simbizz-notenest/blob/main/docs/CLOUD_SETUP.md" target="_blank" rel="noopener noreferrer">Setup guide ↗</a></div></div>';
       return;
     }
 
@@ -83,7 +83,7 @@
         '<label class="cloud-label" for="cloud-email">Email</label><input class="cloud-input" id="cloud-email" type="email" autocomplete="username" placeholder="you@example.com">' +
         '<label class="cloud-label" for="cloud-password">Password</label><input class="cloud-input" id="cloud-password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters">' +
         '<div class="settings-actions"><button class="primary-button" data-action="cloud-signin">Sign in</button><button class="secondary-button" data-action="cloud-signup">Create account</button></div>' +
-        '<p class="cloud-footnote">Your account is managed by your Supabase project. NoteNest does not see or store your password.</p></div>' +
+        '<p class="cloud-footnote">Your account is managed by your Supabase project. SimBizz NoteNest does not see or store your password.</p></div>' +
         '<div class="settings-card"><h3>Have an invitation?</h3><p>Sign in first, then paste the invitation code or open the invite link on this device.</p><input class="cloud-input" id="invite-code" placeholder="Invitation code">' +
         '<div class="settings-actions"><button class="secondary-button" data-action="cloud-join-invite">Join workspace</button></div></div>';
       return;
@@ -98,7 +98,7 @@
       '<p><strong>' + esc(user.email || user.id) + '</strong><br>Workspace: ' + esc(workspaceName) + '<br>Access: ' + esc(role) + '</p>' +
       '<div class="settings-actions"><button class="secondary-button" data-action="cloud-sync-now">Sync now</button><button class="secondary-button" data-action="cloud-signout">Sign out</button></div></div>' +
       '<div class="settings-card"><h3>Invite collaborators</h3><p>Create a time-limited invitation link. Editors can change content; viewers can read it. Share the link only with people you trust.</p>' + inviteControl + '</div>' +
-      '<div class="settings-card"><h3>Join another workspace</h3><p>Paste an invitation code received from another NoteNest owner.</p><input class="cloud-input" id="invite-code" placeholder="Invitation code"><div class="settings-actions"><button class="secondary-button" data-action="cloud-join-invite">Join workspace</button></div></div>' +
+      '<div class="settings-card"><h3>Join another workspace</h3><p>Paste an invitation code received from another SimBizz NoteNest owner.</p><input class="cloud-input" id="invite-code" placeholder="Invitation code"><div class="settings-actions"><button class="secondary-button" data-action="cloud-join-invite">Join workspace</button></div></div>' +
       '<div class="settings-card"><h3>Members</h3><div id="workspace-members"><p class="cloud-footnote">Loading members…</p></div></div>' +
       '<p class="cloud-footnote">Cloud workspace: ' + esc(workspaceId) + '. Changes sync automatically while online. Local browser storage remains enabled as a fallback.</p>';
     loadMembers();
@@ -186,7 +186,7 @@
       let selected = localStorage.getItem(WORKSPACE_KEY);
       let member = (membership.data || []).find((m) => m.workspace_id === selected) || (membership.data || [])[0];
       if (!member) {
-        const created = await client.rpc("create_workspace", { p_name: "My NoteNest workspace" });
+        const created = await client.rpc("create_workspace", { p_name: "My SimBizz NoteNest workspace" });
         if (created.error) throw created.error;
         const createdId = created.data;
         member = { workspace_id: createdId, role: "owner" };
@@ -304,7 +304,7 @@
       return true;
     } catch (error) {
       setStatus("Offline / sync error", "offline");
-      console.error("NoteNest cloud sync failed",error);
+      console.error("SimBizz NoteNest cloud sync failed",error);
       notify("Cloud sync failed: " + errorMessage(error));
       return false;
     } finally { syncing=false; }
