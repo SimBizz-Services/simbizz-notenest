@@ -1,85 +1,85 @@
-# NoteNest Workspace
+# SimBizz NoteNest
 
-**A calm, open-source workspace for notes, documents, databases, tasks and ideas.**
+**A local-first workspace for notes, documents, databases, tasks and ideas.**
 
-NoteNest Workspace is a Notion-inspired web app with local-first storage and optional cloud collaboration powered by Supabase. Organise information in nested pages, write with structured content blocks, manage records in multiple database views, and keep your data portable.
+SimBizz NoteNest brings writing, planning and information management into one calm workspace. Create nested pages, work with structured content blocks, organise records in multiple database views, and keep your information portable. Work locally in your browser or connect your own Supabase project for cloud sync and collaboration.
 
-**Live app:** https://razorjetinz.github.io/notenest/  
-**Repository:** https://github.com/razorjetinz/notenest  
+**Live app:** https://simbizz-services.github.io/simbizz-notenest/  
+**Repository:** https://github.com/SimBizz-Services/simbizz-notenest  
 **Cloud setup:** [docs/CLOUD_SETUP.md](docs/CLOUD_SETUP.md)  
-**Made by:** [InfiOffice](https://infioffice.com)
+**Owner:** [SimBizz](https://github.com/SimBizz-Services)
 
-## Features
+## What you can do
 
-### Pages and editor
-- Pages and nested subpages with icons, tags, favorites and trash.
-- Block editor: paragraphs, headings, bullets, numbered lists, checklists, quotes, code, callouts and dividers.
-- Inline Markdown formatting helpers for bold, italic, strikethrough, code and links.
-- Drag-and-drop block reordering.
-- Meeting notes, project planner and journal templates.
-- Quick search across page titles, tags and block content.
-- Page relations and backlinks.
-- Per-page version history with restore.
+### Write and organise
+- Create pages and nested subpages with icons, tags, favourites and trash.
+- Write with paragraphs, headings, bullets, numbered lists, checklists, quotes, code, callouts and dividers.
+- Use inline Markdown formatting helpers and drag-and-drop block reordering.
+- Start from meeting notes, project planner and journal templates.
+- Search page titles, tags and block content.
+- Link related pages and browse backlinks.
+- Review page version history and restore earlier snapshots.
 
-### Databases
+### Manage databases
 - Create structured databases for projects, tasks, content calendars and more.
-- Table, Kanban board, calendar and gallery views.
-- Record title, status, due date, description and optional cover image URL.
-- Add, edit and delete records.
+- Switch between Table, Kanban board, Calendar and Gallery views.
+- Manage record titles, status, due dates, descriptions and optional cover image URLs.
 
-### Cloud and collaboration (optional)
-- Email/password accounts managed by your own Supabase project.
-- Workspace memberships with Owner, Admin, Editor and Viewer roles.
-- Time-limited invitation links for Editors and Viewers.
-- Postgres persistence, Realtime updates and private Supabase Storage attachments.
-- Page version snapshots in Postgres.
-- Row Level Security (RLS) policies for workspaces, pages, databases, relations, versions, attachments and file objects.
+### Work across devices (optional cloud)
+- Connect a Supabase project for email/password accounts and cloud workspaces.
+- Invite Editors and Viewers with workspace roles.
+- Use Postgres persistence and Realtime updates.
+- Store attachments in private Supabase Storage.
+- Keep page version snapshots in Postgres.
+- Apply Row Level Security (RLS) policies to workspace data and files.
 
-### Personal use and portability
-- Local autosave with IndexedDB and a local-storage fallback.
+### Keep your data portable
+- Automatically save locally with IndexedDB and a local-storage fallback.
 - Import Markdown/text files and JSON workspace backups.
-- Export a whole workspace as JSON or pages as Markdown.
-- Responsive light and dark themes.
-- Installable PWA with a cached app shell for offline use after the first successful visit.
+- Export a workspace as JSON or pages as Markdown.
+- Choose light or dark appearance.
+- Install the app as a PWA and use the cached app shell offline after the first successful visit.
 - No analytics or tracking. No application build step.
 
-## Quick start
+## Get started
 
-Open https://razorjetinz.github.io/notenest/ and start using the local workspace. Pages stay in the current browser and device until you connect a cloud backend or export a backup.
+Open the [SimBizz NoteNest web app](https://simbizz-services.github.io/simbizz-notenest/) and start with a blank page or a template. Without a cloud connection, your workspace is stored in the current browser profile on this device.
 
-## Enable cloud sync
-
-Cloud sync is optional. You need your own Supabase project.
-
-1. Create a Supabase project.
-2. Run the three SQL migration files in order: `202611220001_notenest_cloud.sql`, `202611220002_notenest_security_performance.sql`, then `202611220003_notenest_relationship_integrity.sql` (all under `supabase/migrations/`).
-3. Configure Supabase Auth Site URL and Redirect URLs for the NoteNest web address.
-4. The published NoteNest site already contains the browser-safe URL and publishable key for its configured Supabase project. Open **Settings & backup → Cloud workspace**, create an account and sign in. For a fork or your own Supabase project, replace `cloud-config.js` with that project’s URL and publishable key.
-
-Follow [the complete setup guide](docs/CLOUD_SETUP.md) for invitations, storage, security and troubleshooting.
-
-**Never use a Supabase secret or service_role key in the browser.** The migration enables RLS and installs policies that enforce workspace permissions. Keep RLS enabled.
-
-## Run locally
-
-For local features, open `index.html` in a modern browser. For PWA/service-worker support and Supabase redirects, serve the files over HTTP:
+To run it locally, serve the repository over HTTP:
 
 ~~~bash
 python3 -m http.server 8080
 ~~~
 
-Then visit http://localhost:8080. Add that exact origin to Supabase Auth Redirect URLs when testing cloud sign-in locally.
+Then open http://localhost:8080. Serving over HTTP enables service-worker support and local Supabase redirect testing.
+
+## Optional: enable cloud sync
+
+Cloud sync requires your own Supabase project.
+
+1. Create a Supabase project.
+2. Run the three SQL migrations in order from `supabase/migrations/`:
+   - `202611220001_notenest_cloud.sql`
+   - `202611220002_notenest_security_performance.sql`
+   - `202611220003_notenest_relationship_integrity.sql`
+3. Configure the Supabase Auth Site URL and Redirect URLs for your published app and local test origin.
+4. Open **Settings & backup → Cloud workspace** in the app. Save your project URL and publishable key, then create an account or sign in.
+5. For a separately hosted copy, use that instance's exact URL in the Supabase Auth settings.
+
+Read the [complete cloud setup guide](docs/CLOUD_SETUP.md) for invitations, storage, security and troubleshooting.
+
+**Never place a Supabase secret or `service_role` key in browser code.** The migrations enable RLS and install policies that enforce workspace permissions. Keep RLS enabled.
 
 ## GitHub Pages
 
-The live web interface is hosted on GitHub Pages:
+The expected GitHub Pages project URL is https://simbizz-services.github.io/simbizz-notenest/. To publish or verify it:
 
 1. Open repository **Settings → Pages**.
 2. Select **Deploy from a branch**.
 3. Choose branch `main` and folder `/(root)`.
-4. GitHub Pages publishes changes pushed to `main`.
+4. Save and confirm the Pages deployment completes.
 
-GitHub Pages hosts static files only. Supabase provides the database, authentication, realtime service and file storage.
+GitHub Pages hosts the static application files. Supabase provides the optional database, authentication, realtime service and file storage.
 
 ## Keyboard shortcuts
 
@@ -91,47 +91,36 @@ GitHub Pages hosts static files only. Supabase provides the database, authentica
 | Enter at the end of a block | Create the next block |
 | Shift + Enter | Add a line inside the current block |
 
-## Data, privacy and sync behaviour
+## Data and privacy
 
-- Without Supabase configured, page and database data is stored in this browser profile on this device.
-- With Supabase configured and signed in, NoteNest syncs workspace pages and database records to your own Supabase project.
-- Attachments are stored in a private Supabase Storage bucket. Signed download links expire.
-- The cloud app sends data to the Supabase URL you configure. It does not send page content to InfiOffice or GitHub.
-- Export a JSON backup regularly. Clearing browser site data can delete local-only data.
-- When first connecting to a new, empty cloud workspace, NoteNest uploads the current browser workspace. If cloud pages already exist, the cloud workspace is loaded into the browser. Export a backup before connecting devices with important unsynced local work.
+- Without Supabase configured, pages and database data are stored in this browser profile on this device.
+- When signed in, workspace data syncs to the Supabase project configured by the workspace administrator.
+- Attachments are stored in a private Supabase Storage bucket; signed download links expire.
+- SimBizz NoteNest does not send page content to SimBizz or GitHub. Cloud data is sent to the Supabase URL configured by the user.
+- Export JSON backups regularly. Clearing browser site data can delete local-only data.
+- When connecting a new, empty cloud workspace, the app uploads the current browser workspace. When cloud pages already exist, the cloud workspace is loaded into the browser. Export a backup before connecting devices that contain important unsynced work.
 
 ## Current limitations
 
-This is an actively evolving open-source project, not yet a feature-for-feature Notion replacement.
+SimBizz NoteNest is an evolving workspace and is not a feature-for-feature replacement for larger workspace platforms.
 
-- Realtime updates refresh pages and database records; simultaneous character-level editing, cursors and conflict-aware merging are not included. The last saved version can win when two people edit the same page at once.
-- Database views currently use an initial fixed field set. Custom field types, filters, formulas, rollups, relations and advanced sorting are not yet implemented.
+- Realtime updates refresh pages and database records; simultaneous character-level editing, live cursors and conflict-aware merging are not included. The last saved version can win when two people edit the same page at once.
+- Database views use an initial fixed field set. Custom field types, filters, formulas, rollups, advanced sorting and configurable relations are not yet implemented.
 - Calendar view currently displays the current month.
-- File previews depend on the browser. Unsupported file types can still be downloaded.
+- File previews depend on browser support. Unsupported file types can still be downloaded.
 - Version snapshots are throttled to at most one snapshot per page per minute during repeated edits.
 - Workspace selection, member removal and detailed role administration are planned enhancements.
 
 ## Security notes
 
-The client uses only a Supabase publishable key. Publishable keys are intentionally visible in browser source; they do not grant privileged database access when RLS is correctly configured. Never put database passwords, service-role keys, secret keys or SMTP credentials in this repository or browser configuration. The migration uses Postgres RLS and Storage policies; do not disable them. Review the policies before making schema changes or using the app for sensitive production data.
+The client uses only a Supabase publishable key. Publishable keys are intended for browser use; they do not grant privileged database access when RLS is correctly configured. Never put database passwords, service-role keys, secret keys or SMTP credentials in this repository or browser configuration. Review the RLS and Storage policies before using the app with sensitive production data.
 
-## Roadmap
+## About and ownership
 
-- [ ] Conflict-aware collaborative editing and presence
-- [ ] Custom database fields, filters, sorting, formulas and rollups
-- [ ] Calendar navigation and richer database relations
-- [ ] Workspace switching and member administration
-- [ ] More importers, export formats and migration tools
-- [ ] Automated unit, integration and RLS test coverage
+SimBizz NoteNest is owned and maintained by **SimBizz**. The application includes an About section with links to the repository and license.
 
-## Contributing
-
-Bug reports, feature requests and pull requests are welcome. For substantial changes, open an issue first so the implementation can be discussed.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+Use, copying and redistribution are governed by the **SimBizz Restricted Use License (SRUL) 1.0**. Users may use the unmodified software, but may not modify it, remove SimBizz ownership notices, or claim ownership. This is a custom source-available license; it is not an OSI-approved open-source license. See [LICENSE](LICENSE) for the complete terms.
 
 ---
 
-Made with care by [InfiOffice](https://infioffice.com).
+© 2026 SimBizz. All rights reserved.
