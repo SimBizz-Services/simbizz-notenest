@@ -1,6 +1,6 @@
 {
   "name": "SimBizz NoteNest",
-  "short_name": "NoteNest",
+  "short_name": "SimBizz Notes",
   "description": "A local-first workspace for notes, documents, projects and ideas.",
   "start_url": "./",
   "scope": "./",
