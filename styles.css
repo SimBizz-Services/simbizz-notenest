@@ -102,3 +102,57 @@
 .block-row.dragging{opacity:.4}
 .block-row[draggable="true"] .block-grip{cursor:grab}
 .block-row[draggable="true"] .block-grip:active{cursor:grabbing}
+
+
+/* SimBizz NoteNest visual identity */
+:root{
+  color-scheme:light;
+  --bg:#f3f6fc;--panel:#ffffff;--sidebar:#f0f4fb;--surface:#ffffff;
+  --surface-2:#f6f8fd;--surface-3:#eaf0fa;--text:#18243a;--muted:#73819a;
+  --line:#e2e9f4;--accent:#2563eb;--accent-soft:#e8f1ff;--accent-2:#45b8df;
+  --green:#168568;--red:#c55363;--shadow:0 18px 48px #17345a0c;--radius:16px
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#071225;--panel:#0c1930;--sidebar:#09152a;--surface:#10203b;
+  --surface-2:#0d1b33;--surface-3:#182c4b;--text:#edf4ff;--muted:#9aaecb;
+  --line:#213858;--accent:#5792ff;--accent-soft:#142f56;--accent-2:#43c3df;
+  --green:#61c7a5;--red:#f18b99;--shadow:0 18px 48px #0004
+}
+.sidebar{background:var(--sidebar)}
+.brand{padding-bottom:25px}
+.brand-mark{background:linear-gradient(145deg,#2563eb,#08a6c7);border-radius:12px;box-shadow:0 7px 18px #1676d633;font-family:inherit;font-size:20px;letter-spacing:-.06em}
+.brand-copy strong{font-size:17px;letter-spacing:-.035em}
+.brand-copy small{color:var(--accent);letter-spacing:.14em}
+.workspace-avatar,.avatar-button{background:linear-gradient(145deg,var(--accent-soft),color-mix(in srgb,var(--accent-2) 18%,var(--accent-soft)));color:var(--accent)}
+.nav-item.active{box-shadow:inset 3px 0 0 var(--accent);border-radius:8px}
+.sidebar-branding{line-height:1.85}
+.sidebar-branding a{color:var(--accent);font-weight:700}
+.topbar{background:var(--panel)}
+.welcome{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:linear-gradient(125deg,var(--surface) 4%,var(--accent-soft) 100%);padding:30px 32px 32px;margin:0 0 30px}
+.welcome:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-68px;top:-112px;border:1px solid color-mix(in srgb,var(--accent-2) 40%,transparent);box-shadow:0 0 0 22px color-mix(in srgb,var(--accent-2) 5%,transparent),0 0 0 48px color-mix(in srgb,var(--accent) 4%,transparent);pointer-events:none}
+.welcome .eyebrow{color:var(--accent);position:relative;z-index:1}
+.welcome h1{position:relative;z-index:1;max-width:650px;font-size:clamp(30px,4.2vw,43px);letter-spacing:-.06em}
+.welcome>p:last-child{position:relative;z-index:1;max-width:600px;font-size:13px;line-height:1.75}
+.quick-card,.page-card,.settings-card,.extras-card{border-radius:15px}
+.quick-card,.page-card{box-shadow:0 5px 18px #15325b06}
+.quick-card:hover,.page-card:hover{box-shadow:0 14px 30px #15325b12}
+.quick-icon{background:linear-gradient(145deg,var(--accent-soft),color-mix(in srgb,var(--accent-2) 20%,var(--accent-soft)));color:var(--accent)}
+.primary-button{background:linear-gradient(115deg,#2563eb,#078fb8);border-color:#2563eb;box-shadow:0 5px 12px #2563eb26}
+.primary-button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.settings-card{padding:19px}
+.modal{border-radius:18px}
+.about-panel{padding:2px 1px 4px}
+.about-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#2563eb,#08a6c7);color:#fff;display:grid;place-items:center;font-weight:850;font-size:25px;box-shadow:0 8px 20px #1676d633;margin:0 0 18px}
+.about-panel h3{font-size:20px;letter-spacing:-.04em;margin:0 0 8px}
+.about-panel>p:not(.eyebrow){font-size:11px;color:var(--muted);line-height:1.75;margin:0 0 16px}
+.about-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:17px 0}
+.about-feature-grid>div{padding:12px;border:1px solid var(--line);background:var(--surface-2);border-radius:11px;min-width:0}
+.about-feature-grid strong,.about-feature-grid span{display:block}
+.about-feature-grid strong{font-size:10px;margin-bottom:5px;color:var(--text)}
+.about-feature-grid span{font-size:9px;line-height:1.6;color:var(--muted)}
+.about-ownership{border-left:3px solid var(--accent-2);padding:11px 13px;background:var(--surface-2);border-radius:0 10px 10px 0;margin:15px 0}
+.about-ownership strong{font-size:10px}
+.about-ownership p{font-size:10px;line-height:1.7;color:var(--muted);margin:5px 0 0}
+.about-copyright{font-size:9px!important;margin-top:14px!important}
+@media(max-width:760px){.welcome{padding:24px 20px 26px;border-radius:16px}.welcome:after{right:-115px}.about-feature-grid{grid-template-columns:1fr}.brand{padding-bottom:9px}}
